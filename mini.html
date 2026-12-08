@@ -7,8 +7,22 @@
 <style>
 * { box-sizing: border-box; }
 body { margin: 0; font-family: "Microsoft JhengHei", Arial, sans-serif; background: #f1f5f9; color: #1e293b; }
-button { cursor: pointer; outline: none; transition: 0.15s; font-family: inherit; }
-button:disabled { opacity: 0.5; cursor: not-allowed; }
+button {
+  cursor: pointer;
+  outline: none;
+  transition: 0.15s;
+  font-family: inherit;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none !important;
+  transform: none !important;
+}
 input, select { font-family: inherit; }
 .masked-pin { -webkit-text-security: disc; text-security: disc; }
 
@@ -38,7 +52,7 @@ input, select { font-family: inherit; }
 .tab-page { display: none; flex: 1; overflow: hidden; }
 .tab-page.active { display: flex; }
 
-/* 前台 POS 區：左邊分類 9 宮格（防文字超出方框） */
+/* 前台 POS 區：左邊分類 9 宮格 */
 #posCategories {
   width: 24%;
   min-width: 240px;
@@ -110,16 +124,42 @@ input, select { font-family: inherit; }
 .btn-scan:hover { background: #334155; }
 
 #posProducts { flex: 1; padding: 14px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: flex-start; align-content: flex-start; overflow-y: auto; }
-.product-card { position: relative; background: #fff; border-radius: 12px; padding: 7px; box-shadow: 0 2px 6px rgba(0,0,0,0.08); display: flex; flex-direction: column; text-align: center; cursor: pointer; width: 126px; height: 205px; flex-shrink: 0; border: 2px solid transparent; }
+.product-card {
+  position: relative;
+  background: #fff;
+  border-radius: 12px;
+  padding: 7px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  cursor: pointer;
+  width: 126px;
+  height: 205px;
+  flex-shrink: 0;
+  border: 2px solid transparent;
+  transition: transform 0.12s ease, border-color 0.14s ease, background 0.14s ease, box-shadow 0.14s ease;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
 .product-card:hover { transform: translateY(-3px); border-color: #3b82f6; box-shadow: 0 6px 12px rgba(0,0,0,0.12); }
-.product-card img { width: 100%; height: 96px; object-fit: cover; border-radius: 8px; margin-bottom: 5px; background: #e2e8f0; }
+.product-card.is-cooldown {
+  pointer-events: none !important;
+  border-color: #f59e0b !important;
+  background: #fef3c7 !important;
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.35) !important;
+  transform: scale(0.96);
+}
+.product-card img { width: 100%; height: 96px; object-fit: cover; border-radius: 8px; margin-bottom: 5px; background: #e2e8f0; pointer-events: none; }
 .product-card h4 { margin: 0; font-size: 14px; line-height: 1.25em; max-height: 2.5em; overflow: hidden; }
 .product-card .p-price { margin: 4px 0 2px; font-size: 15px; font-weight: bold; color: #1d4ed8; }
 .stock-badge { font-size: 11px; padding: 2px 6px; border-radius: 10px; background: #dcfce7; color: #166534; font-weight: bold; margin-top: auto; }
 .stock-badge.low { background: #fef3c7; color: #92400e; }
 .stock-badge.out { background: #fee2e2; color: #b91c1c; }
 
-/* 右側結帳購物車：中高齡友善加大字體＋高對比 */
+/* 右側結帳購物車 */
 #posCartContainer {
   width: 35%;
   min-width: 345px;
@@ -269,6 +309,8 @@ input, select { font-family: inherit; }
   box-shadow: 0 4px 10px rgba(22,163,74,0.28);
 }
 #posCheckout:hover:not(:disabled) { background: #15803d; }
+#posCheckout.is-return-btn { background: #dc2626 !important; }
+#posCheckout:disabled { background: #64748b !important; box-shadow: none; }
 #shiftDailyContainer { display: flex; gap: 8px; margin-top: 10px; }
 #shiftDailyContainer button {
   flex: 1;
@@ -281,7 +323,7 @@ input, select { font-family: inherit; }
   font-size: 16px;
 }
 
-/* 今日營業額 Dashboard 顯示樣式 */
+/* 今日營業額 Dashboard */
 #todaySalesDisplay {
   margin-top: 10px;
   font-size: 14px;
@@ -408,6 +450,7 @@ table.erp-tbl tr:nth-child(even) { background: #f8fafc; }
 
 /* Modals & Numpads */
 .modal-bg { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.6); justify-content: center; align-items: center; z-index: 9999; padding: 14px; }
+#erpModal { z-index: 10001; }
 .modal-box { background: #fff; border-radius: 12px; width: 100%; max-width: 580px; max-height: 90vh; overflow-y: auto; padding: 20px; position: relative; }
 .closeModal { position: absolute; top: 10px; right: 12px; width: 34px; height: 34px; line-height: 34px; text-align: center; border-radius: 50%; background: #e2e8f0; cursor: pointer; font-weight: bold; font-size: 20px; border: none; }
 .closeModal:hover { background: #ef4444; color: #fff; }
@@ -428,7 +471,7 @@ table.erp-tbl tr:nth-child(even) { background: #f8fafc; }
 /* Toast 提示 */
 #toast { position: fixed; top: 58px; right: 16px; z-index: 99999; display: none; padding: 10px 16px; border-radius: 8px; color: #fff; font-weight: bold; font-size: 15px; box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
 
-/* 響應式：平板與手機自適應 */
+/* 響應式 */
 @media (max-width: 1024px) {
   #posCategories { width: 26%; min-width: 210px; }
   #posCartContainer { width: 38%; min-width: 320px; }
@@ -447,7 +490,7 @@ table.erp-tbl tr:nth-child(even) { background: #f8fafc; }
 
 <div id="toast"></div>
 
-<!-- 登入頁（採遮罩輸入避免 Chrome 誤觸發密碼外洩警告） -->
+<!-- 登入頁 -->
 <div id="loginPage" style="display:flex;justify-content:center;align-items:center;height:100vh;background:#2563eb;">
   <div style="background:#fff;padding:34px 28px;border-radius:14px;box-shadow:0 10px 25px rgba(0,0,0,0.25);width:345px;text-align:center;">
     <h2 style="margin:0 0 16px;color:#0f172a;">彩鮮 POS 進銷存登入</h2>
@@ -524,14 +567,14 @@ table.erp-tbl tr:nth-child(even) { background: #f8fafc; }
       </div>
       <div id="cashPanel">
         收現金：<input type="number" id="cashInput" value="0" readonly>
-        找零：<b id="changeOut" style="color:#16a34a;font-size:21px;">0</b> 元
+        <span id="changeLabel">找零</span>：<b id="changeOut" style="color:#16a34a;font-size:21px;">0</b> 元
       </div>
       <input type="hidden" id="posPayment" value="現金">
       <button id="posCheckout">結帳扣庫存</button>
       <div id="shiftDailyContainer">
         <button id="shiftEndBtn" style="background:#dc2626;">交班結算</button>
         <button id="dailySalesBtn" style="background:#2563eb;" onclick="updateTodaySales(true)">當日營業額</button>
-        <button id="orderQueryBtn" style="background:#0f172a;">訂單/作廢</button>
+        <button id="orderQueryBtn" style="background:#0f172a;">訂單/退貨</button>
       </div>
       <div id="todaySalesDisplay">載入今日營業額中...</div>
     </div>
@@ -660,11 +703,16 @@ table.erp-tbl tr:nth-child(even) { background: #f8fafc; }
   </section>
 </div>
 
-<!-- 小鍵盤 / 優惠 Modal -->
+<!-- 小鍵盤 / 優惠 Modal（支援無單負數退貨切換） -->
 <div id="editModal" class="modal-bg">
   <div class="modalContent">
     <button class="closeModal" id="editCloseBtn" onclick="closeModal()">×</button>
     <h4 id="modalProductName" style="margin:0 0 8px;">輸入</h4>
+    <div id="editReturnWrap" style="display:none;margin-bottom:8px;">
+      <button id="editReturnToggleBtn" type="button" onclick="toggleEditReturnMode()" style="width:100%;padding:9px;border:none;border-radius:8px;background:#334155;color:#fff;font-size:15px;font-weight:bold;">
+        🔄 切換退貨模式（目前：正常銷售）
+      </button>
+    </div>
     <input id="modalInput">
     <div id="numpad">
       <button onclick="np('7')">7</button><button onclick="np('8')">8</button><button onclick="np('9')">9</button>
@@ -692,16 +740,21 @@ table.erp-tbl tr:nth-child(even) { background: #f8fafc; }
   </div>
 </div>
 
-<!-- 今日訂單查詢 Modal -->
+<!-- 訂單查詢 / 跨日部分退貨 / 作廢 Modal -->
 <div id="orderModal" class="modal-bg">
-  <div class="modal-box">
+  <div class="modal-box" style="max-width:680px;">
     <button class="closeModal" onclick="document.getElementById('orderModal').style.display='none'">×</button>
-    <h3 style="margin:0 0 12px;">📋 今日訂單查詢（含離線待上傳 / 作廢自動回補庫存）</h3>
+    <h3 style="margin:0 0 10px;">📋 訂單查詢 / 退貨 / 作廢（支援跨日搜尋）</h3>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+      <input type="date" id="orderQueryDate" style="padding:7px;border:1px solid #cbd5e1;border-radius:6px;" onchange="loadTodayOrders()">
+      <input type="text" id="orderQueryKw" placeholder="搜尋訂單編號（留空查選定日期）" style="flex:1;min-width:160px;padding:7px 10px;border:1px solid #cbd5e1;border-radius:6px;" onkeydown="if(event.key==='Enter')loadTodayOrders()">
+      <button class="btn-pri" onclick="loadTodayOrders()">🔍 查詢</button>
+    </div>
     <div id="orderListBox"></div>
   </div>
 </div>
 
-<!-- 通用 ERP Modal（盤點 / 報廢 / 商品 / 供應商 / 帳號權限 / 相機掃碼） -->
+<!-- 通用 ERP Modal（部分退貨 / 盤點 / 報廢 / 商品 / 供應商 / 帳號權限 / 相機掃碼） -->
 <div id="erpModal" class="modal-bg">
   <div class="modal-box">
     <button class="closeModal" onclick="closeErpModal()">×</button>
@@ -711,7 +764,7 @@ table.erp-tbl tr:nth-child(even) { background: #f8fafc; }
 </div>
 
 <script>
-const API_URL = "https://script.google.com/macros/s/AKfycbwx2aaSlh9VVtHSG_q9ajNWTu8aTLd_a8s-AZD0T7sO0seEfToorTeMUdcXOJIM5g/exec";
+const API_URL = "https://script.google.com/macros/s/AKfycbzcyeWGglZ0iK-ptInu5IpKKQPr8loiNLKxLrEcUOk-34BQYfZkrUQ4bAosMYXccfYJ/exec";
 const SESSION_KEY = "cx_pos_session_token";
 const CACHE_SESSION_KEY = "cx_pos_cached_session";
 const CACHE_PRODUCTS_KEY = "cx_pos_cached_products";
@@ -723,8 +776,56 @@ let currentUser = { userId: "", account: "", name: "", role: "後臺管理", can
 let products = [], allProducts = [], suppliers = [], purchases = [], stockLogs = [], usersList = [], lastReportData = null;
 let categories = [], posCart = [], purCart = [], currentTax = "免稅";
 let editIndex = null, editingField = null, kpTarget = null, orderList = [];
+let isEditReturnMode = false;
+let pendingReturnRequestId = null;
 let camStream = null, camRaf = null, camTarget = "pos";
 let clockTimer = null, syncTimer = null, isSyncing = false;
+
+// 🛡️ 防手抖連點與重複送出鎖定控制
+const _cardCooldownMap = new Map();
+let _lastCardTap = 0;
+let _lastRemoveTap = 0;
+const _lastActionTapMap = new Map();
+let isCheckoutBusy = false;
+let isErpActionBusy = false;
+let isShiftBusy = false;
+
+function guardBtnAction(key, cooldownMs = 250) {
+  const now = Date.now();
+  const last = _lastActionTapMap.get(key) || 0;
+  if (now - last < cooldownMs) return false;
+  _lastActionTapMap.set(key, now);
+  return true;
+}
+
+function guardErpSubmit(fn) {
+  return async function (...args) {
+    if (isErpActionBusy) return;
+    isErpActionBusy = true;
+    let btn = null;
+    try {
+      if (typeof window.event !== "undefined" && window.event && window.event.target && window.event.target.closest) {
+        btn = window.event.target.closest("button");
+      }
+    } catch (e) {}
+    const orig = btn ? btn.innerText : "";
+    if (btn) {
+      btn.disabled = true;
+      btn.innerText = "處理中...";
+    }
+    try {
+      return await fn.apply(this, args);
+    } finally {
+      setTimeout(() => {
+        isErpActionBusy = false;
+        if (btn) {
+          btn.disabled = false;
+          btn.innerText = orig;
+        }
+      }, 300);
+    }
+  };
+}
 
 const roundMoney = v => Math.round(Number(v) || 0);
 const roundQty = v => Math.round((Number(v) || 0) * 1000) / 1000;
@@ -925,6 +1026,7 @@ window.addEventListener("DOMContentLoaded", async () => {
 
 async function login() {
   const btn = document.getElementById("loginBtn");
+  if (btn.disabled) return;
   const msgEl = document.getElementById("loginMsg");
   msgEl.style.color = "#dc2626";
   msgEl.innerText = "";
@@ -965,11 +1067,12 @@ async function login() {
 }
 
 async function logout() {
+  const btn = document.getElementById("logoutBtn");
+  if (btn.disabled) return;
   const pending = getOfflineQueue().length;
   if (pending > 0 && !confirm(`尚有 ${pending} 筆離線訂單尚未上傳到後台！\n登出不會刪除這批待傳訂單，但建議先連網同步。\n確定要登出嗎？`)) {
     return;
   }
-  const btn = document.getElementById("logoutBtn");
   btn.disabled = true; btn.innerText = "登出中..."; btn.classList.add("active");
   try {
     if (navigator.onLine) {
@@ -1047,12 +1150,13 @@ async function syncOfflineQueue(manualClick = false) {
 
 async function refreshAllData() {
   if (!SESSION_TOKEN && !POS_STORE) return;
+  const btn = document.getElementById("refreshBtn");
+  if (btn.disabled) return;
   if (!navigator.onLine) {
     updateNetworkBadge();
     showToast("📴 目前為離線狀態，無法從雲端抓最新資料（可照常離線收銀）", "#d97706");
     return;
   }
-  const btn = document.getElementById("refreshBtn");
   const orig = btn.innerText;
   btn.disabled = true; btn.innerText = "🔄 更新中...";
   try {
@@ -1173,34 +1277,50 @@ function renderCategories() {
   const box = document.getElementById("posCategories");
   const prev = box.querySelector("button.cat-btn.active")?.textContent;
   box.querySelectorAll("button.cat-btn").forEach(b => b.remove());
+
+  const frag = document.createDocumentFragment();
   const allBtn = document.createElement("button");
   allBtn.className = "cat-btn"; allBtn.textContent = "全部商品";
-  allBtn.onclick = () => { setCatActive(allBtn); renderProducts(null, document.getElementById("searchBox").value.trim().toLowerCase()); };
-  box.appendChild(allBtn);
+  allBtn.onclick = () => {
+    if (!guardBtnAction("cat_all", 150)) return;
+    setCatActive(allBtn);
+    renderProducts(null, document.getElementById("searchBox").value.trim().toLowerCase());
+  };
+  frag.appendChild(allBtn);
 
   categories.forEach(cat => {
     const btn = document.createElement("button");
     btn.className = "cat-btn"; btn.textContent = cat;
-    btn.onclick = () => { setCatActive(btn); renderProducts(cat, document.getElementById("searchBox").value.trim().toLowerCase()); };
-    box.appendChild(btn);
+    btn.onclick = () => {
+      if (!guardBtnAction(`cat_${cat}`, 150)) return;
+      setCatActive(btn);
+      renderProducts(cat, document.getElementById("searchBox").value.trim().toLowerCase());
+    };
+    frag.appendChild(btn);
   });
 
+  box.appendChild(frag);
   const target = Array.from(box.querySelectorAll("button.cat-btn")).find(b => b.textContent === (prev || (categories.includes("無菜單") ? "無菜單" : "全部商品")));
   if (target) target.classList.add("active");
   requestAnimationFrame(fitCategoryButtons);
 }
 function setCatActive(btn) { document.querySelectorAll("#posCategories button.cat-btn").forEach(b => b.classList.remove("active")); btn.classList.add("active"); }
 
+let _searchTimer = null;
 document.getElementById("searchBox").oninput = function () {
   const kw = this.value.trim().toLowerCase();
-  const activeCat = document.querySelector("#posCategories button.cat-btn.active")?.textContent;
-  renderProducts(kw ? null : (activeCat === "全部商品" ? null : activeCat), kw);
+  clearTimeout(_searchTimer);
+  _searchTimer = setTimeout(() => {
+    const activeCat = document.querySelector("#posCategories button.cat-btn.active")?.textContent;
+    renderProducts(kw ? null : (activeCat === "全部商品" ? null : activeCat), kw);
+  }, 120);
 };
 
 function renderProducts(category = null, search = "") {
   const box = document.getElementById("posProducts");
-  box.innerHTML = "";
+  const frag = document.createDocumentFragment();
   const catFilter = category === "全部商品" ? null : category;
+
   products.filter(p => {
     if (catFilter && p["類別"] !== catFilter) return false;
     if (search) {
@@ -1215,9 +1335,27 @@ function renderProducts(category = null, search = "") {
     card.className = "product-card";
     if (p["商品簡介"]) card.title = p["商品簡介"];
     card.innerHTML = `<img src="${esc(p["商品照片"])}" onerror="this.style.opacity=0.3"><h4>${esc(p["商品名稱"])}</h4><p class="p-price">${p["售價"]}元 / ${esc(p["單位"])}</p><span class="stock-badge ${badgeCls}">庫存 ${stock} ${esc(u)}</span>`;
-    card.onclick = () => addPOSItem(p, 1);
-    box.appendChild(card);
+
+    // 🛡️ 觸控點擊防手抖（300ms 同品項冷卻 + 120ms 全域防鬼點擊，不影響條碼槍掃描）
+    card.onclick = () => {
+      if (card.classList.contains("is-cooldown")) return;
+      const now = Date.now();
+      const key = p["商品名稱"];
+      if (now - _lastCardTap < 120) return;
+      if (now - (_cardCooldownMap.get(key) || 0) < 300) return;
+
+      _lastCardTap = now;
+      _cardCooldownMap.set(key, now);
+      card.classList.add("is-cooldown");
+      setTimeout(() => card.classList.remove("is-cooldown"), 280);
+
+      addPOSItem(p, 1);
+    };
+    frag.appendChild(card);
   });
+
+  box.innerHTML = "";
+  box.appendChild(frag);
 }
 
 // ===== 📷 條碼掃描引擎 =====
@@ -1322,6 +1460,7 @@ function attachImeSafeBarcodeInput(inputEl, target) {
 }
 
 function handleBarcodeFromBox() {
+  if (!guardBtnAction("handleBarcodeFromBox", 200)) return;
   const inp = document.getElementById("barcodeInput");
   handleBarcodeScan(inp.value, "pos");
   inp.value = ""; inp.focus();
@@ -1336,7 +1475,7 @@ document.addEventListener("keydown", e => {
   const posTabActive = document.getElementById("tab-pos").classList.contains("active");
   const purTabActive = document.getElementById("tab-purchase").classList.contains("active");
   if (!posTabActive && !purTabActive) return;
-  if (document.getElementById("erpModal").style.display === "flex" || document.getElementById("editModal").style.display === "flex") return;
+  if (document.getElementById("erpModal").style.display === "flex" || document.getElementById("editModal").style.display === "flex" || document.getElementById("orderModal").style.display === "flex") return;
   const tag = (e.target && e.target.tagName) || "";
   if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
 
@@ -1393,7 +1532,7 @@ async function openCameraScanner(target) {
   }
 }
 
-// ===== 購物車與結帳 =====
+// ===== 購物車與結帳（支援無單負數退貨） =====
 function addPOSItem(p, mult = 1) {
   let qtyAdd = 1 * mult, pricePerUnit = Number(p["售價"]), unit = p["單位"];
   if (p["單位"] === "半斤") { qtyAdd = 0.5 * mult; pricePerUnit *= 2; unit = "斤"; }
@@ -1403,16 +1542,25 @@ function addPOSItem(p, mult = 1) {
   renderCart();
 }
 function clearCart() { posCart = []; document.getElementById("discount").value = "0"; document.getElementById("cashInput").value = "0"; renderCart(); }
-function removeItem(i) { posCart.splice(i, 1); renderCart(); }
+function removeItem(i) {
+  const now = Date.now();
+  if (now - _lastRemoveTap < 280) return;
+  _lastRemoveTap = now;
+  if (i < 0 || i >= posCart.length) return;
+  posCart.splice(i, 1);
+  renderCart();
+}
 
 function calcDiscountedSubtotal(item) {
   let sub = item.quantity * item.price;
   if (item.discount) {
+    const sign = item.quantity < 0 ? -1 : 1;
+    const absQty = Math.abs(item.quantity);
     switch (item.discount.type) {
-      case "第二件減10": sub -= Math.floor(item.quantity / 2) * 10; break;
-      case "買二送一": sub -= Math.floor(item.quantity / 3) * item.price; break;
-      case "買一送一": sub -= Math.floor(item.quantity / 2) * item.price; break;
-      case "第二件6折": sub -= Math.floor(item.quantity / 2) * item.price * 0.4; break;
+      case "第二件減10": sub -= Math.floor(absQty / 2) * 10 * sign; break;
+      case "買二送一": sub -= Math.floor(absQty / 3) * item.price * sign; break;
+      case "買一送一": sub -= Math.floor(absQty / 2) * item.price * sign; break;
+      case "第二件6折": sub -= Math.floor(absQty / 2) * item.price * 0.4 * sign; break;
       case "折扣": sub *= (item.discount.rate || 1); break;
     }
   }
@@ -1421,16 +1569,21 @@ function calcDiscountedSubtotal(item) {
 
 function renderCart() {
   const box = document.getElementById("posCart");
-  box.innerHTML = "";
+  const frag = document.createDocumentFragment();
   let rawTotal = 0;
+
   posCart.forEach((item, i) => {
     const sub = calcDiscountedSubtotal(item);
     rawTotal += sub;
+    const isRet = item.quantity < 0;
     const row = document.createElement("div");
     row.className = "cartRow";
-    row.innerHTML = `<span class="name" onclick="openPromoModal(${i})">${esc(item.name)}${item.discount?` <small style="color:#d97706;">(${item.discount.type})</small>`:""}</span><span class="qty" onclick="openEditModal(${i},'quantity')">${item.quantity} ${esc(item.unit)}</span><span class="price" onclick="openEditModal(${i},'price')">${item.price}</span><span>${formatNumber(sub)}</span><span class="remove"><button onclick="removeItem(${i})">刪</button></span>`;
-    box.appendChild(row);
+    row.innerHTML = `<span class="name" onclick="openPromoModal(${i})">${esc(item.name)}${item.discount?` <small style="color:#d97706;">(${item.discount.type})</small>`:""}</span><span class="qty" style="${isRet ? 'color:#dc2626;' : ''}" onclick="openEditModal(${i},'quantity')">${item.quantity} ${esc(item.unit)}${isRet ? ' (退)' : ''}</span><span class="price" onclick="openEditModal(${i},'price')">${item.price}</span><span style="${sub < 0 ? 'color:#dc2626;' : ''}">${formatNumber(sub)}</span><span class="remove"><button onclick="removeItem(${i})">刪</button></span>`;
+    frag.appendChild(row);
   });
+
+  box.innerHTML = "";
+  box.appendChild(frag);
 
   const beforeTax = roundMoney(rawTotal), tax = currentTax === "應稅" ? roundMoney(beforeTax * 0.05) : 0;
   const afterTax = beforeTax + tax, discount = roundMoney(document.getElementById("discount").value || 0);
@@ -1441,13 +1594,29 @@ function renderCart() {
   document.getElementById("afterTax").innerText = formatNumber(afterTax);
   const totEl = document.getElementById("posTotal");
   totEl.dataset.value = receivable; totEl.innerText = formatNumber(receivable);
+
+  const checkoutBtn = document.getElementById("posCheckout");
+  const isDirectReturnMode = receivable < 0;
+  if (checkoutBtn) {
+    checkoutBtn.classList.toggle("is-return-btn", isDirectReturnMode);
+    if (!isCheckoutBusy) {
+      checkoutBtn.innerText = isDirectReturnMode ? "確認退貨補庫存" : "結帳扣庫存";
+    }
+  }
   updateChange();
 }
 
 function updateChange() {
   const cash = roundMoney(document.getElementById("cashInput").value || 0);
   const tot = roundMoney(document.getElementById("posTotal").dataset.value || 0);
-  document.getElementById("changeOut").innerText = formatNumber(Math.max(cash - tot, 0));
+  const lbl = document.getElementById("changeLabel");
+  if (tot < 0) {
+    if (lbl) lbl.innerText = "應退款";
+    document.getElementById("changeOut").innerText = formatNumber(Math.abs(tot));
+  } else {
+    if (lbl) lbl.innerText = "找零";
+    document.getElementById("changeOut").innerText = formatNumber(Math.max(cash - tot, 0));
+  }
 }
 
 function setTax(t) {
@@ -1472,17 +1641,48 @@ document.getElementById("discount").onclick = () => openPOSKeypad("discount", do
 document.getElementById("cashInput").onclick = () => openPOSKeypad("cash", document.getElementById("cashInput").value);
 
 function openEditModal(index, field) {
-  editIndex = index; editingField = field;
+  editIndex = index; editingField = field; isEditReturnMode = false;
   document.getElementById("promoButtons").style.display = "none";
   document.getElementById("numpad").style.display = "grid";
   document.getElementById("modalInput").style.display = "block";
   document.querySelector("#editModal .modalActions").style.display = "flex";
+
+  let val = posCart[index][field];
+  const returnWrap = document.getElementById("editReturnWrap");
+  if (field === "quantity") {
+    returnWrap.style.display = "block";
+    if (val < 0) { isEditReturnMode = true; val = Math.abs(val); }
+    updateEditReturnBtnUI();
+  } else {
+    returnWrap.style.display = "none";
+  }
+
   document.getElementById("modalProductName").innerText = field === "quantity" ? `修改數量 (${posCart[index].unit})` : "修改單價";
-  document.getElementById("modalInput").value = posCart[index][field];
+  document.getElementById("modalInput").value = val;
   document.getElementById("editModal").style.display = "flex";
 }
+
+function toggleEditReturnMode() {
+  if (!guardBtnAction("toggleEditReturnMode", 200)) return;
+  isEditReturnMode = !isEditReturnMode;
+  updateEditReturnBtnUI();
+}
+
+function updateEditReturnBtnUI() {
+  const btn = document.getElementById("editReturnToggleBtn");
+  if (!btn) return;
+  if (isEditReturnMode) {
+    btn.style.background = "#dc2626";
+    btn.innerText = "🔄 退貨模式【已啟動（負數退貨）】";
+  } else {
+    btn.style.background = "#334155";
+    btn.innerText = "🔄 切換退貨模式（目前：正常銷售）";
+  }
+}
+
 function openPromoModal(index) {
   editIndex = index;
+  document.getElementById("editReturnWrap").style.display = "none";
   document.getElementById("numpad").style.display = "none";
   document.getElementById("modalInput").style.display = "none";
   document.querySelector("#editModal .modalActions").style.display = "none";
@@ -1490,7 +1690,12 @@ function openPromoModal(index) {
   const list = [{n:"95折",r:0.95},{n:"9折",r:0.9},{n:"85折",r:0.85},{n:"8折",r:0.8},{n:"7折",r:0.7},{n:"買一送一",t:"買一送一"},{n:"買二送一",t:"買二送一"},{n:"第二件減10",t:"第二件減10"},{n:"第二件6折",t:"第二件6折"},{n:"取消優惠",t:"clear"}];
   list.forEach(p => {
     const b = document.createElement("button"); b.innerText = p.n;
-    b.onclick = () => { posCart[index].discount = p.t === "clear" ? null : (p.t ? { type: p.t } : { type: "折扣", rate: p.r }); closeModal(); renderCart(); };
+    b.onclick = () => {
+      if (!guardBtnAction("selectPromo", 220)) return;
+      posCart[index].discount = p.t === "clear" ? null : (p.t ? { type: p.t } : { type: "折扣", rate: p.r });
+      closeModal();
+      renderCart();
+    };
     div.appendChild(b);
   });
   document.getElementById("modalProductName").innerText = posCart[index].name + " 優惠";
@@ -1499,16 +1704,25 @@ function openPromoModal(index) {
 const np = v => document.getElementById("modalInput").value += v;
 const backspace = () => { const el = document.getElementById("modalInput"); el.value = el.value.slice(0, -1); };
 function confirmEdit() {
+  if (!guardBtnAction("confirmEdit", 250)) return;
   const val = document.getElementById("modalInput").value;
-  if (editIndex !== null) {
+  if (editIndex !== null && posCart[editIndex]) {
     if (editingField === "quantity" && posCart[editIndex].unit === "斤" && val.includes(".")) {
       const [j = 0, l = 0, q = 0] = val.split(".").map(Number);
-      posCart[editIndex].quantity = roundQty(j + l / 16 + q / 160);
-    } else posCart[editIndex][editingField] = Number(val) || 0;
+      const calcQty = roundQty(j + l / 16 + q / 160);
+      posCart[editIndex].quantity = isEditReturnMode ? -Math.abs(calcQty) : calcQty;
+    } else {
+      const numVal = Number(val) || 0;
+      posCart[editIndex][editingField] = (editingField === "quantity" && isEditReturnMode) ? -Math.abs(numVal) : numVal;
+    }
   }
   closeModal(); renderCart();
 }
-function closeModal() { document.getElementById("editModal").style.display = "none"; document.getElementById("posKeypadModal").style.display = "none"; }
+function closeModal() {
+  document.getElementById("editModal").style.display = "none";
+  document.getElementById("posKeypadModal").style.display = "none";
+  document.getElementById("editReturnWrap").style.display = "none";
+}
 function openPOSKeypad(type, val = "0") {
   kpTarget = type; document.getElementById("posKeypadTitle").innerText = type === "discount" ? "輸入折扣金額" : "輸入收現金額";
   document.getElementById("posKeypadInput").value = val || "0"; document.getElementById("posKeypadModal").style.display = "flex";
@@ -1516,6 +1730,7 @@ function openPOSKeypad(type, val = "0") {
 function kpInput(v) { const el = document.getElementById("posKeypadInput"); el.value = el.value === "0" ? v : el.value + v; }
 function kpBack() { const el = document.getElementById("posKeypadInput"); el.value = el.value.slice(0, -1) || "0"; }
 function kpConfirm() {
+  if (!guardBtnAction("kpConfirm", 250)) return;
   const v = document.getElementById("posKeypadInput").value;
   if (kpTarget === "discount") { document.getElementById("discount").value = v; renderCart(); }
   if (kpTarget === "cash") { document.getElementById("cashInput").value = v; updateChange(); }
@@ -1551,19 +1766,24 @@ function queueOfflineCheckout(payload) {
 function roundQty_(v) { return Math.round((Number(v) || 0) * 1000) / 1000; }
 
 document.getElementById("posCheckout").onclick = async function () {
+  if (isCheckoutBusy || this.disabled) return;
   if (!posCart.length) return alert("購物車是空的");
-  const btn = this; btn.disabled = true; btn.innerText = "結帳寫入中...";
+
+  isCheckoutBusy = true;
+  const btn = this; btn.disabled = true; btn.innerText = "交易寫入中...";
+
   const now = new Date();
   const fmtD = d => `${d.getFullYear()}/${String(d.getMonth()+1).padStart(2,"0")}/${String(d.getDate()).padStart(2,"0")}`;
   const fmtT = d => `${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}:${String(d.getSeconds()).padStart(2,"0")}`;
   const clientOrderId = "CID" + now.getTime() + Math.random().toString(36).substring(2, 6).toUpperCase();
+  const totalAmount = parseNumber(document.getElementById("posTotal").innerText);
 
   const payload = {
     token: SESSION_TOKEN,
     clientOrderId,
     orderDate: fmtD(now), orderTime: fmtT(now), checkoutDateTime: fmtD(now) + " " + fmtT(now),
     storeName: STORE_NAME, storeCode: POS_STORE, taxStatus: currentTax,
-    totalAmount: parseNumber(document.getElementById("posTotal").innerText),
+    totalAmount,
     taxAmount: parseNumber(document.getElementById("taxAmount").innerText),
     paymentMethod: document.getElementById("posPayment").value,
     discount: Number(document.getElementById("discount").value) || 0,
@@ -1575,27 +1795,31 @@ document.getElementById("posCheckout").onclick = async function () {
     })
   };
 
-  if (!navigator.onLine) {
-    queueOfflineCheckout(payload);
-    btn.disabled = false; btn.innerText = "結帳扣庫存";
-    return;
-  }
-
   try {
-    const res = await fetchWithTimeout(`${API_URL}?action=checkout&token=${encodeURIComponent(SESSION_TOKEN)}`, { method: "POST", body: JSON.stringify(payload) }, 12000);
+    if (!navigator.onLine) {
+      queueOfflineCheckout(payload);
+      return;
+    }
+
+    const res = await fetchWithTimeout(`${API_URL}?action=checkout&token=${encodeURIComponent(SESSION_TOKEN)}`, { method: "POST", body: JSON.stringify(payload) }, 20000);
     const data = await res.json();
     if (data.status !== "success") {
-      alert("結帳失敗：" + (data.message || "未知錯誤"));
+      alert("交易失敗：" + (data.message || "未知錯誤"));
     } else {
       if (data.products) applyProductsUpdate(data.products);
       clearCart(); updateTodaySales(false);
-      showToast(`✅ 結帳完成！單號：${data.orderId}`, "#16a34a");
+      showToast(totalAmount < 0 ? `✅ 無單退貨完成！單號：${data.orderId}` : `✅ 結帳完成！單號：${data.orderId}`, "#16a34a");
       document.getElementById("barcodeInput").focus();
     }
   } catch (e) {
     queueOfflineCheckout(payload);
   } finally {
-    btn.disabled = false; btn.innerText = "結帳扣庫存";
+    setTimeout(() => {
+      isCheckoutBusy = false;
+      btn.disabled = false;
+      btn.innerText = "結帳扣庫存";
+      btn.classList.remove("is-return-btn");
+    }, 400);
   }
 };
 
@@ -1612,7 +1836,7 @@ function renderSalesBoxFromCache(showAlert = false) {
     const p = q.payload;
     const amt = Number(p.totalAmount) || 0;
     d.total += amt;
-    d.orderCount++;
+    if (amt >= 0) d.orderCount++;
     offAmt += amt;
     const pm = String(p.paymentMethod || "").trim().toLowerCase();
     if (pm === "現金") d.cash += amt;
@@ -1687,26 +1911,44 @@ async function updateTodaySales(showAlert = false) {
 }
 
 document.getElementById("shiftEndBtn").onclick = async function () {
+  if (isShiftBusy || this.disabled) return;
   if (!navigator.onLine) return alert("目前為離線狀態，交班結算須連網並先同步離線訂單後才能執行");
   if (getOfflineQueue().length > 0) {
     await syncOfflineQueue(true);
     if (getOfflineQueue().length > 0) return alert("尚有離線訂單未同步完成，請先同步後再交班");
   }
   if (posCart.length && !confirm("購物車尚有未結帳商品，確定仍要交班？")) return;
+
+  isShiftBusy = true;
   const btn = this; btn.disabled = true; btn.innerText = "結算中...";
   try {
-    const res = await fetchWithTimeout(`${API_URL}?action=shiftEnd&token=${encodeURIComponent(SESSION_TOKEN)}`, { method: "POST", body: JSON.stringify({ token: SESSION_TOKEN, storeCode: POS_STORE, storeName: STORE_NAME }) }, 12000);
+    const res = await fetchWithTimeout(`${API_URL}?action=shiftEnd&token=${encodeURIComponent(SESSION_TOKEN)}`, { method: "POST", body: JSON.stringify({ token: SESSION_TOKEN, storeCode: POS_STORE, storeName: STORE_NAME }) }, 15000);
     const d = await res.json();
     const extra = currentUser.role === "僅限收銀" ? "" : `\n銷貨成本：${formatNumber(d.totalCost)} 元\n本班毛利：${formatNumber(d.grossProfit)} 元`;
     alert(`交班成功！\n營業額：${formatNumber(d.total)} 元（現金 ${formatNumber(d.cash)} / 刷卡 ${formatNumber(d.credit)} / LinePay ${formatNumber(d.linePay)}）${extra}`);
     clearCart(); updateTodaySales(false);
   } catch (e) { alert("交班失敗：" + e.message); }
-  finally { btn.disabled = false; btn.innerText = "交班結算"; }
+  finally {
+    setTimeout(() => {
+      isShiftBusy = false;
+      btn.disabled = false;
+      btn.innerText = "交班結算";
+    }, 400);
+  }
 };
 
-document.getElementById("orderQueryBtn").onclick = async function () { await loadTodayOrders(); document.getElementById("orderModal").style.display = "flex"; };
+// ===== 📋 訂單查詢與部分退貨 / 作廢 =====
+document.getElementById("orderQueryBtn").onclick = async function () {
+  if (!guardBtnAction("orderQueryBtn", 400)) return;
+  const dateInp = document.getElementById("orderQueryDate");
+  if (dateInp && !dateInp.value) dateInp.value = todayIso();
+  document.getElementById("orderQueryKw").value = "";
+  await loadTodayOrders();
+  document.getElementById("orderModal").style.display = "flex";
+};
 
 function cancelPendingOfflineOrder(queueId) {
+  if (!guardBtnAction(`cancelOff_${queueId}`, 400)) return;
   const q = getOfflineQueue();
   const idx = q.findIndex(x => x.queueId === queueId);
   if (idx === -1) return;
@@ -1732,6 +1974,9 @@ function cancelPendingOfflineOrder(queueId) {
 
 async function loadTodayOrders() {
   const box = document.getElementById("orderListBox");
+  const dateVal = (document.getElementById("orderQueryDate")?.value || "").replace(/-/g, "/");
+  const kwVal = (document.getElementById("orderQueryKw")?.value || "").trim();
+
   const pendingOrders = getOfflineQueue().filter(q => String(q.storeCode) === String(POS_STORE));
   const pendingHtml = pendingOrders.slice().reverse().map(q => {
     const p = q.payload;
@@ -1746,12 +1991,15 @@ async function loadTodayOrders() {
   }).join("");
 
   if (!navigator.onLine) {
-    box.innerHTML = pendingHtml || `<p style="color:#94a3b8;text-align:center;">目前為離線模式，尚無離線暫存訂單（雲端歷史訂單需連網查詢）</p>`;
+    box.innerHTML = pendingHtml || `<p style="color:#94a3b8;text-align:center;">目前為離線模式，雲端歷史訂單需連網查詢</p>`;
     return;
   }
 
+  box.innerHTML = `<p style="color:#64748b;text-align:center;">查詢中...</p>`;
   try {
-    const res = await fetchWithTimeout(`${API_URL}?action=listOrders&storeCode=${encodeURIComponent(POS_STORE)}&token=${encodeURIComponent(SESSION_TOKEN)}`, {}, 10000);
+    const queryDate = kwVal ? "" : (dateVal || todaySlash());
+    const url = `${API_URL}?action=listOrders&storeCode=${encodeURIComponent(POS_STORE)}&date=${encodeURIComponent(queryDate)}&keyword=${encodeURIComponent(kwVal)}&token=${encodeURIComponent(SESSION_TOKEN)}`;
+    const res = await fetchWithTimeout(url, {}, 10000);
     const d = await res.json();
     if (d.status !== "success") {
       box.innerHTML = pendingHtml + `<p style="color:#dc2626;text-align:center;">${esc(d.message || "查詢失敗")}</p>`;
@@ -1763,24 +2011,192 @@ async function loadTodayOrders() {
       const m = String(t || "").match(/(\d{1,2}:\d{2}:\d{2})/);
       return m ? m[1] : String(t || "");
     };
-    const onlineHtml = !orderList.length ? (pendingHtml ? "" : `<p style="color:#94a3b8;text-align:center;">今日尚無訂單</p>`) : orderList.map(o => {
+
+    const onlineHtml = !orderList.length ? (pendingHtml ? "" : `<p style="color:#94a3b8;text-align:center;">查無符合的訂單</p>`) : orderList.map(o => {
       const isV = o.status === "VOID";
-      const itemsTxt = (o.items || []).map(it => `${it.name}×${it.quantity}`).join("、");
+      const isR = o.status === "RETURN";
+      const itemsTxt = (o.items || []).map(it => {
+        const retTag = it.returnedQty > 0 ? `(已退${it.returnedQty})` : "";
+        return `${it.name}×${it.quantity}${retTag}`;
+      }).join("、");
       const profitInfo = isCashier ? "" : `｜毛利 <b>${formatNumber(o.grossProfit)}</b>`;
-      return `<div style="border-bottom:1px solid #e2e8f0;padding:10px 0;display:flex;justify-content:space-between;align-items:center;gap:10px;">
-        <div><b>${esc(o.orderId)}</b> (${esc(fmtOrderTime(o.time))}) ${isV?'<span class="tag tag-bad">已作廢</span>':'<span class="tag tag-ok">正常</span>'}<div style="font-size:13px;">${esc(o.payment)}｜金額 <b>${formatNumber(o.totalAmount)}</b>${profitInfo}</div><div style="font-size:12px;color:#64748b;">${esc(itemsTxt)}</div></div>
-        <div>${isV?`<button class="btn-pri" onclick="toggleOrderVoid(${o.rowIndex},'restoreOrder')">還原扣庫</button>`:`<button class="btn-dan" onclick="toggleOrderVoid(${o.rowIndex},'voidOrder')">作廢回補</button>`}</div>
+      const hasReturnable = !isV && !isR && (o.items || []).some(it => it.returnableQty > 0);
+
+      let badgeHtml = `<span class="tag tag-ok">正常</span>`;
+      if (isV) badgeHtml = `<span class="tag tag-bad">已作廢</span>`;
+      else if (isR) badgeHtml = `<span class="tag tag-low">退貨單${o.refOrderId ? " ← " + esc(o.refOrderId) : ""}</span>`;
+
+      let btnsHtml = "";
+      if (isV) {
+        btnsHtml = `<button class="btn-pri" onclick="toggleOrderVoid(${o.rowIndex},'restoreOrder')">還原扣庫</button>`;
+      } else if (!isR) {
+        btnsHtml = `
+          ${hasReturnable ? `<button class="btn-warn" onclick="openReturnModal('${esc(o.orderId)}')">🔄 退貨</button>` : `<span style="font-size:12px;color:#94a3b8;padding:0 4px;">已全退</span>`}
+          <button class="btn-dan" onclick="toggleOrderVoid(${o.rowIndex},'voidOrder')">作廢</button>
+        `;
+      }
+
+      return `<div style="border-bottom:1px solid #e2e8f0;padding:10px 6px;display:flex;justify-content:space-between;align-items:center;gap:10px;${isR ? 'background:#fff7ed;' : ''}">
+        <div style="min-width:0;flex:1;">
+          <b>${esc(o.orderId)}</b> <small style="color:#64748b;">(${esc(o.date)} ${esc(fmtOrderTime(o.time))})</small> ${badgeHtml}
+          <div style="font-size:13px;margin-top:2px;">${esc(o.payment)}｜金額 <b style="${o.totalAmount < 0 ? 'color:#dc2626;' : ''}">${formatNumber(o.totalAmount)}</b>${profitInfo}</div>
+          <div style="font-size:12px;color:#64748b;word-break:break-word;">${esc(itemsTxt)}</div>
+        </div>
+        <div style="display:flex;gap:5px;flex-shrink:0;align-items:center;">${btnsHtml}</div>
       </div>`;
     }).join("");
+
     box.innerHTML = pendingHtml + onlineHtml;
   } catch (e) {
     box.innerHTML = pendingHtml || `<p style="color:#d97706;text-align:center;">無法連線查詢雲端訂單</p>`;
   }
 }
 
+function openReturnModal(orderId) {
+  if (!guardBtnAction("openReturnModal", 300)) return;
+  const o = orderList.find(x => x.orderId === orderId);
+  if (!o) return;
+
+  pendingReturnRequestId = "RET" + Date.now() + Math.random().toString(36).substring(2, 6).toUpperCase();
+
+  const returnableItems = (o.items || []).filter(it => it.returnableQty > 0);
+  if (!returnableItems.length) {
+    return alert("此訂單商品已全數退貨完畢");
+  }
+
+  document.getElementById("erpModalTitle").innerText = `🔄 訂單退貨退款：${o.orderId}`;
+  document.getElementById("erpModalBody").innerHTML = `
+    <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:10px;margin-bottom:12px;font-size:13px;">
+      原單日期：<b>${esc(o.date)} ${esc(o.time)}</b> ｜ 原付款方式：<b>${esc(o.payment)}</b> ｜ 原總額：<b>${formatNumber(o.totalAmount)} 元</b>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+      <b style="font-size:14px;">請輸入各品項退貨數量：</b>
+      <button type="button" class="btn-sec" onclick="fillAllReturnQty()">⚡ 全部品項全退</button>
+    </div>
+    <div class="table-wrap" style="max-height:240px;margin-bottom:12px;">
+      <table class="erp-tbl">
+        <thead><tr><th>商品名稱</th><th>原購</th><th>已退</th><th>可退上限</th><th>本次退貨數量</th><th>操作</th></tr></thead>
+        <tbody>
+          ${returnableItems.map((it, idx) => `
+            <tr>
+              <td><b>${esc(it.name)}</b><div style="font-size:11px;color:#64748b;">成交單價 約 ${roundMoney(it.subtotal / it.quantity)} 元</div></td>
+              <td class="num">${it.quantity}</td>
+              <td class="num">${it.returnedQty}</td>
+              <td class="num" style="color:#2563eb;">${it.returnableQty}</td>
+              <td>
+                <input type="number" step="0.01" min="0" max="${it.returnableQty}" value="0"
+                  class="ret-qty-input"
+                  data-name="${esc(it.name)}"
+                  data-orig-qty="${it.quantity}"
+                  data-orig-sub="${it.subtotal}"
+                  data-max="${it.returnableQty}"
+                  oninput="recalcReturnTotal()"
+                  style="width:76px;padding:5px;border:1.5px solid #2563eb;border-radius:6px;text-align:right;font-weight:bold;">
+              </td>
+              <td><button type="button" class="btn-sec" onclick="setSingleReturnMax(${idx})">全退</button></td>
+            </tr>
+          `).join("")}
+        </tbody>
+      </table>
+    </div>
+    <div class="form-grid" style="margin-bottom:12px;">
+      <div class="fld">
+        <label>退款方式</label>
+        <select id="retMethod">
+          <option value="現金" ${o.payment === "現金" ? "selected" : ""}>💵 現金退款</option>
+          <option value="信用卡" ${o.payment === "信用卡" ? "selected" : ""}>💳 信用卡刷退</option>
+          <option value="Line Pay" ${String(o.payment).toLowerCase() === "line pay" ? "selected" : ""}>📱 Line Pay 退款</option>
+        </select>
+      </div>
+      <div class="fld">
+        <label>退貨原因備註</label>
+        <input id="retReason" placeholder="例：不新鮮、買錯品項">
+      </div>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;padding-top:10px;border-top:1px solid #e2e8f0;">
+      <div style="font-size:17px;font-weight:bold;">預計退款：<span id="retPreviewAmt" style="color:#dc2626;font-size:21px;">0</span> 元</div>
+      <button id="confirmReturnBtn" class="btn-dan" style="padding:10px 16px;font-size:15px;" onclick="submitReturnOrder('${esc(o.orderId)}')">✅ 確認退貨並回補庫存</button>
+    </div>
+  `;
+  document.getElementById("erpModal").style.display = "flex";
+}
+
+function setSingleReturnMax(idx) {
+  const inputs = document.querySelectorAll(".ret-qty-input");
+  if (inputs[idx]) {
+    inputs[idx].value = inputs[idx].dataset.max;
+    recalcReturnTotal();
+  }
+}
+
+function fillAllReturnQty() {
+  document.querySelectorAll(".ret-qty-input").forEach(inp => {
+    inp.value = inp.dataset.max;
+  });
+  recalcReturnTotal();
+}
+
+function recalcReturnTotal() {
+  let totalRefund = 0;
+  document.querySelectorAll(".ret-qty-input").forEach(inp => {
+    let q = Number(inp.value) || 0;
+    const maxQ = Number(inp.dataset.max) || 0;
+    if (q < 0) { q = 0; inp.value = 0; }
+    if (q > maxQ) { q = maxQ; inp.value = maxQ; }
+    const origQty = Number(inp.dataset.origQty) || 1;
+    const origSub = Number(inp.dataset.origSub) || 0;
+    if (q > 0) {
+      totalRefund += roundMoney((origSub / origQty) * q);
+    }
+  });
+  const el = document.getElementById("retPreviewAmt");
+  if (el) el.innerText = formatNumber(totalRefund);
+}
+
+async function submitReturnOrder(origOrderId) {
+  if (!navigator.onLine) return alert("退貨作業需連線後端寫入並回補庫存");
+  const items = [];
+  document.querySelectorAll(".ret-qty-input").forEach(inp => {
+    const qty = roundQty(inp.value);
+    if (qty > 0) {
+      items.push({ name: inp.dataset.name, quantity: qty });
+    }
+  });
+
+  if (items.length === 0) return alert("請至少輸入一項大於 0 的退貨數量！");
+  const refundAmtTxt = document.getElementById("retPreviewAmt")?.innerText || "0";
+  if (!confirm(`確定針對訂單「${origOrderId}」退貨並退款 ${refundAmtTxt} 元嗎？\n確認後將自動回補門市庫存。`)) return;
+
+  const payload = {
+    token: SESSION_TOKEN,
+    requestId: pendingReturnRequestId,
+    origOrderId: origOrderId,
+    refundMethod: document.getElementById("retMethod")?.value || "現金",
+    reason: document.getElementById("retReason")?.value.trim() || "",
+    items: items
+  };
+
+  const res = await fetchWithTimeout(`${API_URL}?action=returnOrder&token=${encodeURIComponent(SESSION_TOKEN)}`, {
+    method: "POST",
+    body: JSON.stringify(payload)
+  }, 15000);
+  const d = await res.json();
+
+  if (d.status === "success") {
+    pendingReturnRequestId = null;
+    if (d.products) applyProductsUpdate(d.products);
+    closeErpModal();
+    await loadTodayOrders();
+    await updateTodaySales(false);
+    showToast(d.duplicate ? "此退貨已處理（未重複退款）" : `✅ 退貨成功！退貨單號：${d.returnOrderId}（退款 ${formatNumber(d.refundAmount)} 元）`, "#16a34a");
+  } else {
+    alert("退貨失敗：" + (d.message || "未知錯誤"));
+  }
+}
+
 async function toggleOrderVoid(rowIndex, action) {
   if (!navigator.onLine) return alert("作廢／還原雲端訂單需在連線狀態下操作");
-  if (!confirm(action === "voidOrder" ? "確定作廢此訂單並自動回補庫存？" : "確定還原此訂單並重新扣庫存？")) return;
+  if (!confirm(action === "voidOrder" ? "確定整單作廢並自動回補庫存？" : "確定還原此訂單並重新扣庫存？")) return;
   const res = await fetchWithTimeout(`${API_URL}?action=${action}&token=${encodeURIComponent(SESSION_TOKEN)}`, { method: "POST", body: JSON.stringify({ token: SESSION_TOKEN, rowIndex }) }, 12000);
   const d = await res.json();
   if (d.status === "success") { if (d.products) applyProductsUpdate(d.products); await loadTodayOrders(); updateTodaySales(false); showToast("訂單與庫存已同步更新", "#16a34a"); }
@@ -1804,6 +2220,7 @@ async function loadInventoryData() {
 }
 
 function addPurProductFromInput() {
+  if (!guardBtnAction("addPurProductFromInput", 200)) return;
   const inp = document.getElementById("purSearchInput");
   handleBarcodeScan(inp.value, "purchase");
   inp.value = ""; inp.focus();
@@ -1830,10 +2247,13 @@ function renderPurchaseCart() {
   document.getElementById("purTotalCost").innerText = formatNumber(total);
 }
 async function submitPurchaseOrder() {
+  const btn = document.getElementById("submitPurBtn");
+  if (btn.disabled) return;
   if (!currentUser.canCreate) return alert("您沒有「新增」權限");
   if (!purCart.length) return alert("進貨明細不可為空");
   if (!navigator.onLine) return alert("目前無網路，請恢復連線後再送出進貨單");
-  const btn = document.getElementById("submitPurBtn"); btn.disabled = true; btn.innerText = "寫入中...";
+
+  btn.disabled = true; btn.innerText = "寫入中...";
   try {
     const res = await fetchWithTimeout(`${API_URL}?action=createPurchase&token=${encodeURIComponent(SESSION_TOKEN)}`, { method: "POST", body: JSON.stringify({ token: SESSION_TOKEN, storeCode: POS_STORE, storeName: STORE_NAME, purchaseDate: document.getElementById("purDate").value, supplier: document.getElementById("purSupplier").value, taxStatus: document.getElementById("purTax").value, payStatus: document.getElementById("purPayStatus").value, note: document.getElementById("purNote").value, items: purCart }) }, 15000);
     const d = await res.json();
@@ -1841,7 +2261,12 @@ async function submitPurchaseOrder() {
     purCart = []; renderPurchaseCart(); await loadInventoryData();
     showToast(`✅ 進貨完成！單號：${d.poId}`, "#16a34a");
   } catch (e) { alert("進貨失敗：" + e.message); }
-  finally { btn.disabled = false; btn.innerText = "💾 確認進貨並更新庫存與成本"; }
+  finally {
+    setTimeout(() => {
+      btn.disabled = false;
+      btn.innerText = "💾 確認進貨並更新庫存與成本";
+    }, 300);
+  }
 }
 function renderPurchaseHistory() {
   document.getElementById("purHistoryBody").innerHTML = !purchases.length ? `<tr><td colspan="8" style="text-align:center;color:#94a3b8;">尚無進貨紀錄</td></tr>`
@@ -1926,6 +2351,7 @@ async function loadProfitReport() {
   document.getElementById("repCatBody").innerHTML = (d.categoryList||[]).map(c => `<tr><td><b>${esc(c.category)}</b></td><td class="num">${formatNumber(c.revenue)}</td><td class="num">${formatNumber(c.cost)}</td><td class="num">${formatNumber(c.profit)}</td><td class="num">${c.margin}%</td></tr>`).join("");
 }
 function exportProfitCSV() {
+  if (!guardBtnAction("exportProfitCSV", 500)) return;
   if (!lastReportData) return alert("請先查詢報表");
   const lines = ["商品名稱,分類,銷售數量,營業收入,銷貨成本,營業毛利,毛利率(%)"];
   lastReportData.productList.forEach(p => lines.push(`"${p.name}","${p.category}",${p.qty},${p.revenue},${p.cost},${p.profit},${p.margin}`));
@@ -2218,6 +2644,17 @@ async function deleteUser(rowIndex) {
   if (d.status === "success") { await loadUsers(); showToast(d.message, "#16a34a"); }
   else alert(d.message);
 }
+
+// 🛡️ 鎖定所有後台寫入、退貨與訂單作廢/刪除動作，防止手抖重複送出
+submitReturnOrder = guardErpSubmit(submitReturnOrder);
+submitStockAdjust = guardErpSubmit(submitStockAdjust);
+submitProduct     = guardErpSubmit(submitProduct);
+deleteProduct     = guardErpSubmit(deleteProduct);
+submitSupplier    = guardErpSubmit(submitSupplier);
+deleteSupplier    = guardErpSubmit(deleteSupplier);
+submitUser        = guardErpSubmit(submitUser);
+deleteUser        = guardErpSubmit(deleteUser);
+toggleOrderVoid   = guardErpSubmit(toggleOrderVoid);
 </script>
 </body>
 </html>
